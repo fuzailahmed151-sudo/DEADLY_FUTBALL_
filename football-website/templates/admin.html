@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Panel</h2>
+<form action="{{ url_for('admin') }}" method="POST">
+<label>Title<input name="title" required></label>
+<label>League<input name="league"></label>
+<label>Start time<input name="start_time" placeholder="YYYY-MM-DDTHH:MM:SS"></label>
+<label>Embed URL<input name="embed_url" required placeholder="https://www.youtube.com/embed/VIDEO_ID"></label>
+<button type="submit" class="btn">➕ Add Match</button>
+</form>
+
+
+<h3>Existing Matches</h3>
+<ul class="admin-list">
+{% for m in matches %}
+<li>
+<span><strong>{{ m.title }}</strong> — {{ m.league or '—' }} — {{ m.start_time.strftime('%b %d, %Y %H:%M') if m.start_time else 'TBD' }}</span>
+<form action="{{ url_for('delete', match_id=m.id) }}" method="post">
+<button type="submit" class="btn danger">🗑 Delete</button>
+</form>
+</li>
+{% endfor %}
+</ul>
+{% endblock %}

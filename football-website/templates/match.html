@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="viewer-card">
+<h2>{{ match.title }}</h2>
+<p class="meta">{{ match.league or '—' }} • {{ match.start_time.strftime('%b %d, %Y %H:%M') if match.start_time else 'TBD' }}</p>
+<div class="viewer">
+<iframe src="{{ match.embed_url }}" frameborder="0" allowfullscreen></iframe>
+</div>
+<p><a href="/" class="btn">⬅ Back</a></p>
+</div>
+{% endblock %}

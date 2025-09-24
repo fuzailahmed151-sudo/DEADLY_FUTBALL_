@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Live & Upcoming Matches</h2>
+{% if matches %}
+<div class="grid">
+{% for m in matches %}
+<div class="card">
+<div class="card-header">
+<h3>{{ m.title }}</h3>
+<p>{{ m.league or '—' }}</p>
+</div>
+<p class="meta">{{ m.start_time.strftime('%b %d, %Y %H:%M') if m.start_time else 'TBD' }}</p>
+<div class="embed-wrap">
+<iframe src="{{ m.embed_url }}" frameborder="0" allowfullscreen></iframe>
+</div>
+<div class="card-footer">
+<a class="btn" href="{{ url_for('match', match_id=m.id) }}">▶ Watch</a>
+</div>
+</div>
+{% endfor %}
+</div>
+{% else %}
+<p class="empty">No matches yet. Visit <a href="/admin">Admin</a> to add some.</p>
+{% endif %}
+{% endblock %}
